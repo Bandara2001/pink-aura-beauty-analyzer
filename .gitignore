@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Results folder (optional - comment out if you want to include sample results)
+results/*.png
+results/*.jpg
+results/*.jpeg
+results/*.pdf
+
+# Keep results folder structure
+!results/.gitkeep
+
+# Test images (optional)
+test_images/*.png
+test_images/*.jpg
+test_images/*.jpeg
+
+# MediaPipe cache
+.mediapipe/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
