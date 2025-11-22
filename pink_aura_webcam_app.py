@@ -56,7 +56,7 @@ class PinkAuraApp:
         print("  • Press ESC to cancel")
         print("=" * 60 + "\n")
         
-        cap = cv2.VideoCapture(0)
+        cap = cv2.VideoCapture(1, cv2.CAP_DSHOW)
         
         if not cap.isOpened():
             print("❌ Error: Could not open webcam")

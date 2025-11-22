@@ -13,6 +13,8 @@ import cv2
 import mediapipe as mp
 import numpy as np
 from typing import Tuple, Optional
+import matplotlib
+matplotlib.use('Agg')            # force non-GUI backend for worker threads
 import matplotlib.pyplot as plt
 
 class FaceSkinExtractor:
@@ -332,9 +334,9 @@ class FaceSkinExtractor:
         
         if save_path:
             plt.savefig(save_path, dpi=300, bbox_inches='tight')
+            plt.close()   # close non-interactive figure to avoid GUI calls from thread
             print(f"✅ Visualization saved to: {save_path}")
         
-        plt.show()
     
     def process_image(self, image: np.ndarray, visualize: bool = False, 
                      save_path: str = None) -> Optional[np.ndarray]:
