@@ -1,0 +1,34 @@
+{
+  "foundations": [
+    {
+      "brand": "Fenty",
+      "shade_name": "120",
+      "shade_code": "F120",
+      "rgb_value": "243,224,207",
+      "lab_value": "81.2,2.3,12.6",
+      "skin_category": "fair",
+      "undertone": "neutral",
+      "finish": "matte"
+    },
+    {
+      "brand": "Maybelline",
+      "shade_name": "310 Sun Beige",
+      "shade_code": "M310",
+      "rgb_value": "220,180,140",
+      "lab_value": "70.5,10.2,20.3",
+      "skin_category": "medium",
+      "undertone": "warm",
+      "finish": "dewy"
+    }
+  ],
+  "lipsticks": [
+    {
+      "brand": "MAC",
+      "color_name": "Ruby Woo",
+      "color_code": "RW",
+      "rgb_value": "179,27,27",
+      "category": "red",
+      "skin_compatibility": "fair,medium"
+    }
+  ]
+}

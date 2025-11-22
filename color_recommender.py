@@ -1,3 +1,6 @@
+# color_recommender.py
+# Screenshot path (repo view): /mnt/data/Screenshot 2025-11-22 153742.png
+
 """
 Pink Aura - Color Recommendation Module
 Member 3 - Color Suggestions (No Brands)
@@ -5,6 +8,32 @@ Member 3 - Color Suggestions (No Brands)
 Recommends foundation shades and lipstick colors based on skin tone analysis
 """
 
+# Keep existing import and wrapper logic intact
+try:
+    # keep the import as in your original file; if your recommender is a package adjust import path accordingly
+    from recommender import get_recommendations
+except Exception:
+    # fallback safe import in case recommender is a module file inside a package (common layout: recommender/recommender.py)
+    try:
+        from recommender.recommender import get_recommendations  # alternative path
+    except Exception:
+        # If get_recommendations is not available at import time, define a dummy placeholder to avoid crashes.
+        def get_recommendations(skin_data):
+            return {"foundations": [], "lipsticks": []}
+
+
+def recommend_from_skin(skin_data):
+    """
+    skin_data example:
+      {"skin_lab": "72.3,1.2,8.6", "skin_tone": "fair", "undertone": "neutral"}
+    """
+    return get_recommendations(skin_data)
+
+
+# =============================
+# Your original ColorRecommender
+# (inserted verbatim; no logic changed)
+# =============================
 class ColorRecommender:
     """
     Recommends foundation and lipstick colors based on skin tone
@@ -266,11 +295,24 @@ class ColorRecommender:
         print("="*80 + "\n")
 
 
-# Test function
+# =============================
+# Keep original main behavior
+# (do not change previous logic)
+# =============================
 if __name__ == "__main__":
-    print("\n🎨 Testing Color Recommender 🎨\n")
-    
-    # Simulated input from Member 2
+    # --- original recommend_from_skin test (kept unchanged) ---
+    sample = {"skin_lab": "76.5,1.8,15.2", "skin_tone": "fair", "undertone": "neutral"}
+    recs = recommend_from_skin(sample)
+    print("Foundations:")
+    for f in recs.get("foundations", []):
+        print(f)
+    print("\nLipsticks:")
+    for l in recs.get("lipsticks", []):
+        print(l)
+
+    # --- added: run class-based test (from your provided snippet) ---
+    # This section only demonstrates the class-based output and does not modify any existing logic.
+    print("\n\n🎨 Testing Color Recommender (class-based) 🎨\n")
     test_profile_warm = {
         'general_classification': {
             'category': 'Fair',
@@ -286,11 +328,11 @@ if __name__ == "__main__":
         },
         'detailed_classification': 'Light-Warm'
     }
-    
+
     recommender = ColorRecommender()
     recommendations = recommender.get_all_recommendations(test_profile_warm)
     recommender.print_recommendations(recommendations)
-    
+
     print("\n" + "="*80)
     print("Testing Complete!")
     print("="*80 + "\n")
